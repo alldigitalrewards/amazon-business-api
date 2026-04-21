@@ -121,8 +121,13 @@ class Error extends BaseModel implements ModelInterface, ArrayAccess, \JsonSeria
     const CODE_SERVICE_ERROR = 'SERVICE_ERROR';
     const CODE_EMAIL_ID_NOT_FOUND = 'EMAIL_ID_NOT_FOUND';
     const CODE_UNAUTHORIZED = 'UNAUTHORIZED';
-    
-    
+    // Amazon returns these on 429 responses; they predate this SDK's generation
+    // and were absent from the original OpenAPI spec. Including them so
+    // ObjectSerializer::deserialize succeeds on rate-limit response bodies.
+    const CODE_QUOTA_EXCEEDED = 'QuotaExceeded';
+    const CODE_THROTTLED = 'Throttled';
+
+
 
     /**
      * Gets allowable values of the enum
@@ -138,6 +143,8 @@ class Error extends BaseModel implements ModelInterface, ArrayAccess, \JsonSeria
             self::CODE_SERVICE_ERROR,
             self::CODE_EMAIL_ID_NOT_FOUND,
             self::CODE_UNAUTHORIZED,
+            self::CODE_QUOTA_EXCEEDED,
+            self::CODE_THROTTLED,
         ];
 
         // This is necessary because Amazon does not consistently capitalize their
